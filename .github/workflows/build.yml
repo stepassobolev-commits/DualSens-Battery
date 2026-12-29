@@ -15,6 +15,22 @@ jobs:
           dotnet-version: 8.0.x
       - name: Publish
         run: dotnet publish DualSensBattery/DualSensBattery.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
+      - name: Smoke test — launch application and verify window
+        shell: pwsh
+        run: |
+          $exe = Join-Path $PWD "publish/DualSensBattery.exe"
+          if (!(Test-Path $exe)) { throw "Published executable not found: $exe" }
+          $process = Start-Process -FilePath $exe -PassThru
+          try {
+            Start-Sleep -Seconds 8
+            $process.Refresh()
+            if ($process.HasExited) { throw "Application exited during startup with code $($process.ExitCode)" }
+            if ($process.MainWindowHandle -eq 0) { throw "Application is running but did not create a visible main window" }
+            Write-Host "Startup test passed. Main window handle: $($process.MainWindowHandle)"
+          }
+          finally {
+            if (!$process.HasExited) { Stop-Process -Id $process.Id -Force }
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: DualSens-Battery-win-x64
@@ -24,11 +40,12 @@ jobs:
         if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.0
-          name: DualSens Battery 0.1.0
+          tag_name: v0.2.0
+          name: DualSens Battery 0.2.0
           body: |
-            Первый тестовый выпуск DualSens Battery.
+            Исправлен запуск приложения: окно открывается явно, ошибки старта записываются в журнал и показываются пользователю.
 
+            Добавлена автоматическая проверка запуска и появления главного окна в Windows перед публикацией.
             Windows x64. Самостоятельная сборка приложения, не требует отдельной установки .NET.
           files: publish/*.exe
           fail_on_unmatched_files: true
