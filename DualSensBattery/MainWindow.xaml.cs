@@ -28,7 +28,7 @@ public partial class MainWindow : Window
     private void CloseApplication()
     {
         if (trayIcon is not null) { trayIcon.Visible = false; trayIcon.Dispose(); }
-        Application.Current.Shutdown();
+        System.Windows.Application.Current.Shutdown();
     }
     protected override void OnClosed(EventArgs e)
     {
