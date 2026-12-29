@@ -3,6 +3,8 @@ on:
   push:
     branches: [ main ]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -18,3 +20,17 @@ jobs:
           name: DualSens-Battery-win-x64
           path: publish/
           if-no-files-found: error
+      - name: Publish GitHub Release
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0
+          name: DualSens Battery 0.1.0
+          body: |
+            Первый тестовый выпуск DualSens Battery.
+
+            Windows x64. Самостоятельная сборка приложения, не требует отдельной установки .NET.
+          files: publish/*.exe
+          fail_on_unmatched_files: true
+          overwrite_files: true
+          make_latest: true
