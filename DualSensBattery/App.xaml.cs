@@ -27,11 +27,11 @@ public partial class App : System.Windows.Application
         catch (Exception ex)
         {
             WriteLog("Startup failed", ex.ToString());
-            MessageBox.Show(
+            System.Windows.MessageBox.Show(
                 "DualSens Battery не удалось запустить. Подробности сохранены в журнале:\n" + LogPath,
                 "DualSens Battery — ошибка запуска",
-                MessageBoxButton.OK,
-                MessageBoxImage.Error);
+                System.Windows.MessageBoxButton.OK,
+                System.Windows.MessageBoxImage.Error);
             Shutdown(1);
         }
     }
@@ -39,11 +39,11 @@ public partial class App : System.Windows.Application
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         WriteLog("UI error", e.Exception.ToString());
-        MessageBox.Show(
+        System.Windows.MessageBox.Show(
             "В приложении произошла ошибка. Подробности сохранены в журнале:\n" + LogPath,
-            "DualSens Battery — ошибка",
-            MessageBoxButton.OK,
-            MessageBoxImage.Error);
+            "DualSens Battery — ошибка запуска",
+            System.Windows.MessageBoxButton.OK,
+            System.Windows.MessageBoxImage.Error);
         e.Handled = true;
     }
 
