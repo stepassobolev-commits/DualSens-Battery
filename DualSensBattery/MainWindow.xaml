@@ -42,13 +42,15 @@
       <TextBlock Text="—" FontSize="57" FontWeight="Light" LineHeight="62"/>
       <TextBlock Text="%" FontSize="22" Foreground="#858D9B" Margin="5,0,0,9"/>
      </StackPanel>
-     <Border Width="52" Height="29" BorderBrush="#555D6B" BorderThickness="2" CornerRadius="7" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0">
-      <Border Width="5" Height="12" Background="#555D6B" CornerRadius="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-8,0"/>
-      <Grid>
-       <Border Background="#292E38" CornerRadius="3" Margin="4"/>
-       <TextBlock Text="?" Foreground="#858D9B" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-      </Grid>
-     </Border>
+     <Grid Width="60" Height="29" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,0,0">
+      <Border Width="52" Height="29" BorderBrush="#555D6B" BorderThickness="2" CornerRadius="7" HorizontalAlignment="Left">
+       <Grid>
+        <Border Background="#292E38" CornerRadius="3" Margin="4"/>
+        <TextBlock Text="?" Foreground="#858D9B" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+       </Grid>
+      </Border>
+      <Border Width="5" Height="12" Background="#555D6B" CornerRadius="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,0,0"/>
+     </Grid>
     </Grid>
     <Border Height="7" Background="#2A303A" CornerRadius="4">
      <Border Background="#8B7CFF" CornerRadius="4" Width="0" HorizontalAlignment="Left"/>
